@@ -1,30 +1,32 @@
-# 已知问题与后续完善
+**English** | [中文](known-issues.zh-CN.md)
 
-[返回项目首页](../README.md) · [运行约定](usage.md)
+# Known Issues and Planned Improvements
 
-本次整理聚焦目录与文档。下面的问题来自对仓库内容的静态检查，不表示已经运行完整分析，也不表示外部数据或服务当前可用。
+[Back to project home](../README.md) · [Running conventions](usage.md)
 
-## 脚本运行限制
+This round of work focused on directories and documentation. The problems below come from a static review of the repository contents. They do not mean that the complete analysis has been run, nor that the external data or services are currently available.
 
-- 下载脚本逐行读取清单，未跳过注释和空行；使用 `tar -av *.zip`，需要修正 ZIP 解压步骤；下载或重命名失败后仍可能打印成功信息。
-- 下载清单中没有与 DNA / GFF 对应的拟南芥全蛋白下载项；`ath.galt.pep` 是查询序列，不能替代拟南芥全蛋白文件。
-- 鉴定脚本默认 GALT / PF01762、BLAST E-value 为 `10`，并使用 HMM 与 BLAST ID 的交集。这些是原案例参数，换家族时需要重新评估。
-- 鉴定脚本末尾会执行 `rm *.zip`；输出目录需事先存在；脚本缺少完整的失败中止和空输入处理。
-- 两版 R 绘图脚本使用固定文件名，并尝试安装缺失依赖；仓库不包含其安装逻辑所需的 `ggmotif_0.2.1.tar.gz`。
-- GFF 转换脚本按 ID 中的点号截断并补 `.1`，用类型列排序，用坐标推导长度表。这些假设需要结合目标注释格式和下游工具要求复核，不能作为通用转换器。
-- `identification.zip` 是历史快照，内部脚本具有相同的旧版限制，且不会随源码自动更新。
+## Script limitations
 
-## 教程待完善内容
+- The download script reads the list line by line without skipping comments or blank lines; it uses `tar -av *.zip`, so the ZIP extraction step needs fixing; it may still print a success message after a failed download or rename.
+- The download list has no full Arabidopsis protein entry matching the DNA / GFF files; `ath.galt.pep` is a query sequence and cannot replace the full Arabidopsis protein file.
+- The identification script defaults to GALT / PF01762 and a BLAST E-value of `10`, and uses the intersection of HMM and BLAST IDs. These are the original case-study parameters; re-evaluate them when switching to another family.
+- The identification script ends with `rm *.zip`; the output directory must exist beforehand; the script lacks complete failure handling and empty-input checks.
+- Both versions of the R plotting scripts use fixed file names and try to install missing dependencies; the repository does not include `ggmotif_0.2.1.tar.gz`, which the installation logic requires.
+- The GFF conversion script truncates IDs at the dot and appends `.1`, sorts by the type column, and derives the length table from coordinates. These assumptions must be checked against the target annotation format and the requirements of downstream tools; it is not a general-purpose converter.
+- `identification.zip` is a historical snapshot. Its internal scripts have the same old limitations, and it is not automatically updated with the source code.
 
-- 顺式作用元件章节缺少结果处理部分；共线性章节尚未写完。
-- 共线性章节的旧 Python 环境示例需按目标软件版本重新验证。
-- RNA-seq 章节主要利用已有表达矩阵。BLAST 输出筛选后的列数与后续 R 代码期望的两列映射表需要统一，并补充样本说明和匹配筛选依据。
-- 蛋白互作与三维结构预测目前只出现在计划中。
-- 外部下载链接、在线服务状态、各平台安装步骤及完整流程均需另行复现验证。
+## Tutorial content still to be completed
 
-## 后续建议顺序
+- The cis-acting element chapter lacks the results-processing section; the collinearity chapter is not finished.
+- The old Python environment example in the collinearity chapter needs to be re-verified against the target software versions.
+- The RNA-seq chapter mainly uses an existing expression matrix. The number of columns in the filtered BLAST output needs to match the two-column mapping table expected by the later R code, and sample descriptions and the basis for matching filters should be added.
+- Protein interaction and 3D structure prediction currently appear only as plans.
+- External download links, online service status, installation steps on each platform and the complete workflow all need to be reproduced and verified separately.
 
-1. 修正下载、解压、失败退出及压缩包清理逻辑，补齐输入检查。
-2. 将家族名称、阈值、文件路径等硬编码参数改为显式配置。
-3. 用小型示例验证单物种鉴定及绘图，记录软件和数据版本。
-4. 补齐未完成章节，再开展跨平台完整流程验证。
+## Suggested order of next steps
+
+1. Fix the download, extraction, failure exit and archive-cleanup logic, and add input checks.
+2. Replace hard-coded parameters such as family names, thresholds and file paths with explicit configuration.
+3. Verify single-species identification and plotting with a small example, and record the software and data versions.
+4. Finish the unfinished chapters, then carry out cross-platform verification of the complete workflow.

@@ -1,68 +1,71 @@
+**English** | [中文](README.zh-CN.md)
+
 # Learning Linux by Gene Family Bioinformatics Analysis
-这篇文章旨在为大家撰写生物信息学基因家族分析方向的毕业论文提供一些指导。
 
-本教程的核心教学目标是Linux的使用：
+This article is meant to guide graduate-thesis work on gene family analysis in bioinformatics.
 
-- 若你并不想接触编程，可重点参考教程的整体框架，了解完成基因家族分析需要借助其他软件执行哪些核心步骤。
-- 若你希望学习使用 Linux 分析数据，本教程将极具实用价值。尤其适合有基因家族分析经验，但不熟悉 Linux 的人群——你或许清楚基因家族分析的完整流程，此前却主要使用 TBtools、Mega12 等图形界面软件，很少亲自运行代码，这份教程正是为你量身打造。
+The core teaching goal of this tutorial is to learn how to use Linux:
 
-本教程最大的特点是零基础友好：我们默认你不具备任何编程基础，无论是 R 语言、Python 还是 Linux，都将从最基础的内容讲起。我们会以极度详细的方式，一步步拆解每一个操作细节——毕竟在生物信息学入门阶段，最困难的往往不是分析数据本身，而是连软件都无法成功安装。
+- If you do not want to touch programming, focus on the overall framework of the tutorial to see which core steps of a gene family analysis rely on other software.
+- If you want to learn to analyse data with Linux, this tutorial will be very practical. It is especially suited to people who have experience with gene family analysis but are not familiar with Linux. You may know the full workflow of a gene family analysis, but have mostly used GUI software such as TBtools and MEGA12 and rarely run code yourself. This tutorial was made with you in mind.
 
-针对软件安装这一入门痛点，我们会教授多种方法：既会讲解最传统、也最具挑战性的源代码编译安装方式，也会介绍生物信息学软件的“大管家”——Anaconda，通过两三行代码即可轻松完成软件部署。在代码编写过程中，我们会详细解释代码的设计逻辑；在文件选取环节，也会明确说明选择这些文件的原因。总而言之，我将自己能想到的、初学者可能遇到的所有问题和疑问，都一一记录并解答在这份教程中。
+The biggest feature of this tutorial is that it is beginner-friendly: we assume you have no programming background at all, whether in R, Python or Linux, and we start from the very basics. We explain each operation in great detail, step by step, because at the beginning of bioinformatics the hardest part is often not analysing the data but simply getting the software installed.
 
-这份教程不仅是写给正在入门的你们，更是写给当年那个无助的自己。在 AI 时代尚未完全普及的过渡期，我曾在生物信息学的门槛前摸爬滚打，靠着上网搜索和向 AI 请教，才慢慢摸清了入门的门路。
+For the installation problem in particular, we teach several methods: the most traditional and most challenging approach of compiling software from source, and also Anaconda, the "housekeeper" for bioinformatics software, with which most tools can be deployed in two or three lines of code. When we write code we explain the design logic behind it, and when we choose files we explain why. In short, I have recorded and answered every question and problem I could think of that a beginner might run into.
 
-本教程并无代码层面的创新——这些基础代码都能轻松获取，我所做的创新，是将基因家族分析的全流程集成整合，并尽可能通过 R 语言实现所有可视化图表的绘制（不得不说，R 制作的图表效果真的非常出色）。
+This tutorial is written both for those who are just starting out and for the person I was back then, struggling alone. In the transitional period before AI had become widespread, I fumbled my way through the threshold of bioinformatics, slowly figuring out how to get started by searching the web and asking AI for help.
 
-希望这份小小的教程，能帮助更多人顺利踏入生物信息学的大门，这也是作为一名生物信息学学子，我最感骄傲的事情。
+The tutorial contains no code-level innovation. All the basic code is easy to find. What I did is integrate the full gene family analysis workflow and, as far as possible, draw every visualisation in R (I have to say, R figures look really good).
 
-### 关于作者
-- 本科：南京农业大学 园艺系本科
-- 硕士：哥本哈根大学 生物信息学在读硕士
+I hope this small tutorial helps more people step through the door of bioinformatics. As a bioinformatics student, this is what I am proudest of.
 
-## 阅读导航
+### About the author
+- Undergraduate: Horticulture, Nanjing Agricultural University
+- Master's: MSc student in Bioinformatics, University of Copenhagen
 
-第一次访问建议按以下顺序阅读：
+## Reading guide
 
-1. [完整教程](A_Tutorial_For_Linux_Learning.md)：保留原有的详细讲解与操作示例。
-2. [学习路线与章节索引](docs/learning-path.md)：按分析阶段查找章节，区分已有内容与待补充内容。
-3. [文件说明与运行约定](docs/usage.md)：了解脚本输入输出、依赖和工作目录。
-4. [已知问题与后续完善](docs/known-issues.md)：运行前查看示例限制及尚未验证的环节。
+On your first visit, we suggest reading in this order:
 
-本仓库以苹果等植物的 GALT 家族为案例，通过实际分析学习 Linux。它是一份教学教程，部分步骤需要手动筛选、使用在线工具或准备额外数据，目前还不是一键运行的完整分析流程。
+1. [Full tutorial](A_Tutorial_For_Linux_Learning.md): the original detailed explanations and worked examples.
+2. [Learning path and chapter index](docs/learning-path.md): find chapters by analysis stage, and see which parts are complete and which are still to be written.
+3. [File descriptions and conventions](docs/usage.md): inputs and outputs of the scripts, dependencies and working directories.
+4. [Known issues and planned improvements](docs/known-issues.md): before running anything, check the limitations of the examples and the parts not yet verified.
 
-## 仓库目录
+This repository uses the GALT gene family of plants such as apple as a case study, to learn Linux through real analysis. It is a teaching tutorial. Some steps require manual filtering, online tools or additional data, so it is not yet a one-click complete analysis pipeline.
+
+## Repository layout
 
 ```text
 .
-├── README.md                         # 项目介绍与导航
-├── A_Tutorial_For_Linux_Learning.md   # 完整教程（保留原入口）
-├── docs/                             # 学习路线、使用说明、已知问题
+├── README.md                          # Project introduction and navigation
+├── A_Tutorial_For_Linux_Learning.md   # Full tutorial (the original entry point)
+├── docs/                              # Learning path, usage notes, known issues
 ├── scripts/
-│   ├── shell/                        # 下载整理与家族鉴定脚本
-│   ├── python/                       # 蛋白性质与 GFF 转换脚本
-│   └── r/                            # 结构图绘制与 Circos 数据转换
-├── config/                           # 数据下载清单与共线性配置模板
+│   ├── shell/                         # Download/organisation and family identification scripts
+│   ├── python/                        # Protein property and GFF conversion scripts
+│   └── r/                             # Structure plotting and Circos data conversion
+├── config/                            # Data download list and collinearity config template
 ├── data/
-│   ├── reference/                    # 参考蛋白与 HMM 模型
-│   └── examples/                     # 示例 ID、重命名表与结构域结果
-└── identification.zip                # 保留的旧版教学压缩包
+│   ├── reference/                     # Reference proteins and HMM models
+│   └── examples/                      # Example IDs, rename table and domain results
+└── identification.zip                 # Retained old teaching archive
 ```
 
-`data/` 中是教学参考文件，不包含运行整个流程所需的全部基因组数据。建议将下载数据和分析结果放在独立工作目录，具体准备方式见[运行约定](docs/usage.md#准备分析工作目录)。旧压缩包保留原样，不会自动同步目录中的脚本。
+`data/` contains teaching reference files. It does not contain all the genome data needed to run the whole pipeline. We recommend keeping downloaded data and analysis results in a separate working directory; see the [usage conventions](docs/usage.md#preparing-the-analysis-working-directory) for how to set this up. The old archive is kept as is and does not automatically sync with the scripts in the directories.
 
-## 内容进度
+## Content status
 
-| 分析阶段 | 当前内容 |
+| Analysis stage | Current content |
 | --- | --- |
-| Linux 入门、文件格式、数据获取与软件安装 | 已有详细讲解 |
-| HMM / BLAST 候选蛋白鉴定 | 已有命令、批处理脚本与参考数据 |
-| 多序列比对、系统发育与 ID 整理 | 已有操作示例 |
-| Motif、保守结构域与基因结构 | 已有教程及两版 R 绘图脚本 |
-| 蛋白理化性质 | 已有 Python 脚本 |
-| 亚细胞定位 | 已有在线工具入口 |
-| RNA-seq 表达展示 | 已有表达矩阵利用示例，不含从原始测序数据开始的完整流程 |
-| 顺式作用元件、共线性 | 尚未完成 |
-| 蛋白互作、三维结构预测 | 计划内容，尚未展开 |
+| Linux basics, file formats, data retrieval and software installation | Detailed explanations available |
+| HMM / BLAST identification of candidate proteins | Commands, batch scripts and reference data |
+| Multiple sequence alignment, phylogeny and ID organisation | Worked examples available |
+| Motifs, conserved domains and gene structure | Tutorial plus two versions of the R plotting scripts |
+| Protein physicochemical properties | Python script available |
+| Subcellular localisation | Entry point to online tools |
+| RNA-seq expression display | Example using an existing expression matrix; does not include a full pipeline starting from raw sequencing data |
+| Cis-acting elements, collinearity | Not yet completed |
+| Protein interactions, 3D structure prediction | Planned, not yet developed |
 
-以上进度表示材料覆盖情况，不代表所有命令已经在不同操作系统或当前软件版本下复现通过。
+The progress table describes material coverage only. It does not mean every command has been reproduced on every operating system or software version.
